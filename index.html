@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bouton toggle doré et noir</title>
+    <style>
+      body {
+        min-height: 100vh;
+        margin: 0;
+        display: grid;
+        place-items: center;
+        background: #090909;
+        font-family: system-ui, sans-serif;
+      }
+
+      .toggle {
+        padding: 0.9rem 1.4rem;
+        border: 1px solid #f5c451;
+        border-radius: 999px;
+        background: #f5c451;
+        color: #090909;
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .toggle[aria-checked="true"] {
+        background: #090909;
+        color: #f5c451;
+      }
+    </style>
+  </head>
+  <body>
+    <button class="toggle" type="button" role="switch" aria-checked="false">
+      <span class="label">Activer</span>
+    </button>
+
+    <script>
+      const button = document.querySelector(".toggle");
+      const label = button.querySelector(".label");
+
+      button.addEventListener("click", () => {
+        const isActive = button.getAttribute("aria-checked") !== "true";
+        button.setAttribute("aria-checked", String(isActive));
+        label.textContent = isActive ? "Activé" : "Activer";
+      });
+    </script>
+  </body>
+</html>
